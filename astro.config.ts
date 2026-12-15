@@ -1,8 +1,6 @@
 // @ts-check
 
-import { defineConfig, passthroughImageService } from "astro/config";
-
-import favicons from "astro-favicons";
+import { defineConfig } from "astro/config";
 import icon from "astro-icon";
 import metaTags from "astro-meta-tags";
 import netlify from "@astrojs/netlify";
@@ -16,20 +14,13 @@ import starlightSidebarTopics from "starlight-sidebar-topics";
 import starlightThemeRapide from "starlight-theme-rapide";
 import tailwindcss from "@tailwindcss/vite";
 
-const isWindowsDev =
-  process.platform === "win32" && process.argv.some((a) => a.includes("dev"));
-
 // https://astro.build/config
 export default defineConfig({
   site: "https://dapolyshipping.thehangedman.club",
   compressHTML: true,
-  // @ts-ignore: needed to render images locally on Windows
-  image: isWindowsDev ? { service: passthroughImageService() } : undefined,
-
   integrations: [
     sitemap(),
     metaTags(),
-    favicons(),
     icon(),
     react(),
     robotsTxt({
@@ -66,6 +57,7 @@ export default defineConfig({
     ,
     starlight({
       title: "Dragon Age Polyshipping",
+      favicon: "/favicon.svg",
       customCss: ["./src/styles/global.css"],
       logo: {
         src: "/public/favicon.svg",
