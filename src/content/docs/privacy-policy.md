@@ -15,7 +15,8 @@ pagefind: false
 
 # Privacy Policy — Arlathan eXchange & DA Polyshipping
 
-**Last updated:** December 14, 2026  
+**Last updated:** December 14, 2026
+
 **Projects:** Arlathan eXchange, DA Polyshipping  
 **Operated by:** The Hanged Man Club  
 **Contact:** admin@thehangedman.club
